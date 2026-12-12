@@ -66,6 +66,12 @@ React · Vite · Tailwind CSS · Recharts · Lucide · GitHub Pages
 
 CSV parsing and calculations run in the browser. Imported data is not uploaded to a SheetPilot server and is not saved after the session. This MVP has no accounts, database, cloud sync or external integrations. Sample values are illustrative USD; the current display formatter uses USD for imported figures too. Validate source data before using results in business decisions.
 
+## First test
+
+Load a small sales CSV and compare the dashboard’s revenue total with the sum in your spreadsheet before exploring category trends.
+
+[Try it](#try-it) · [Explore more projects by Pratik Kumar](https://itspsr.github.io/projects.html#start-here)
+
 ## Project status
 
 SheetPilot is an open-source MVP and learning project. Suggestions and bug reports are welcome through [GitHub Issues](https://github.com/itspsr/sheetpilot/issues).
