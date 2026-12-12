@@ -4,9 +4,8 @@ import {
   Tooltip, XAxis, YAxis,
 } from "recharts";
 import {
-  ArrowDownRight, ArrowUpRight, BarChart3, Bell, Check, ChevronDown,
-  CircleHelp, Download, FileSpreadsheet, Filter, LayoutDashboard,
-  Menu, MoreHorizontal, Search, Settings2, Sparkles, Upload, X,
+  ArrowUpRight, BarChart3, Check, CircleHelp, Download, FileSpreadsheet,
+  LayoutDashboard, MoreHorizontal, Search, Settings2, Sparkles, Upload, X,
 } from "lucide-react";
 
 const sampleRows = [
@@ -74,7 +73,6 @@ export default function SheetPilotDemo() {
   const [source, setSource] = useState("Sample ecommerce dataset");
   const [notice, setNotice] = useState("");
   const [query, setQuery] = useState("");
-  const [period, setPeriod] = useState("All time");
   const inputRef = useRef(null);
 
   const filtered = useMemo(() => {
@@ -159,7 +157,7 @@ export default function SheetPilotDemo() {
         <main className="min-w-0 flex-1">
           <header className="sticky top-0 z-10 flex h-[72px] items-center justify-between border-b border-[#ececef] bg-white/95 px-5 backdrop-blur md:px-9">
             <div className="flex items-center gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6f243d] text-white lg:hidden"><BarChart3 size={18}/></div><div><div className="text-xs text-[#9b9599]">Workspace / Overview</div><div className="text-sm font-semibold">Business overview</div></div></div>
-            <div className="flex items-center gap-2"><span className="hidden rounded-full border border-[#e8e4e6] px-3 py-1.5 text-[11px] font-medium text-[#777178] sm:inline-flex">Demo environment</span><button aria-label="Notifications" className="rounded-lg p-2 text-[#8a8388] hover:bg-[#f6f4f5]"><Bell size={18}/></button><div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eee4e8] text-[11px] font-bold text-[#762b45]">PK</div></div>
+            <div className="flex items-center gap-2"><span className="hidden rounded-full border border-[#e8e4e6] px-3 py-1.5 text-[11px] font-medium text-[#777178] sm:inline-flex">Demo environment</span><div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eee4e8] text-[11px] font-bold text-[#762b45]">PK</div></div>
           </header>
 
           <div className="mx-auto max-w-[1440px] px-5 py-7 md:px-9 md:py-9">
@@ -176,20 +174,20 @@ export default function SheetPilotDemo() {
 
             <div className="mb-5 flex flex-col justify-between gap-3 rounded-2xl border border-[#ece8ea] bg-white px-4 py-3 sm:flex-row sm:items-center">
               <div className="flex min-w-0 items-center gap-3"><div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f7eef1] text-[#762b45]"><FileSpreadsheet size={18}/></div><div className="min-w-0"><div className="truncate text-xs font-semibold">{source}</div><div className="text-[10px] text-[#9a9398]">{filtered.length} records · {products} products · {source === "Sample ecommerce dataset" ? "Illustrative sample data" : "Imported locally"}</div></div><span className="rounded-full bg-[#edf6f0] px-2 py-1 text-[10px] font-semibold text-[#37744c]">Ready</span></div>
-              <div className="flex items-center gap-2"><div className="relative"><Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#a29ba0]"/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search data..." className="w-full rounded-lg border border-[#ece8ea] py-2 pl-9 pr-3 text-xs outline-none focus:border-[#a56c80] sm:w-[190px]"/></div><button className="inline-flex items-center gap-1.5 rounded-lg border border-[#ece8ea] px-3 py-2 text-xs text-[#777178]"><Filter size={13}/> Filter</button></div>
+              <div className="flex items-center gap-2"><div className="relative"><Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#a29ba0]"/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search data..." className="w-full rounded-lg border border-[#ece8ea] py-2 pl-9 pr-3 text-xs outline-none focus:border-[#a56c80] sm:w-[190px]"/></div></div>
             </div>
 
             <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <Metric label="Total revenue" value={money(totalRevenue)} change="+12.8%" positive detail="Across selected records" icon="revenue"/>
-              <Metric label="Total orders" value={totalOrders.toLocaleString("en-US")} change="+8.2%" positive detail="Recorded transactions" icon="orders"/>
-              <Metric label="Average order value" value={money(avgOrder)} change="+3.4%" positive detail="Revenue per order" icon="average"/>
-              <Metric label="Products tracked" value={String(products)} change="Active" positive={false} detail="Unique product names" icon="products"/>
+              <Metric label="Total revenue" value={money(totalRevenue)} change="USD" positive={false} detail="Sum of displayed revenue" icon="revenue"/>
+              <Metric label="Total orders" value={totalOrders.toLocaleString("en-US")} change="Total" positive={false} detail="Sum of order counts" icon="orders"/>
+              <Metric label="Average order value" value={money(avgOrder)} change="Average" positive={false} detail="Revenue divided by orders" icon="average"/>
+              <Metric label="Products tracked" value={String(products)} change="Unique" positive={false} detail="Distinct product names" icon="products"/>
             </div>
 
             <div className="mb-5 grid grid-cols-1 gap-5 xl:grid-cols-[1.65fr_1fr]">
               <section className="rounded-2xl border border-[#ece8ea] bg-white p-5 md:p-6">
                 <div className="mb-5 flex items-start justify-between gap-3"><div><h2 className="text-sm font-bold">Revenue performance</h2><p className="mt-1 text-[11px] text-[#9a9398]">Revenue grouped by month · sample currency USD</p></div><button className="rounded-lg p-1.5 text-[#aaa3a7] hover:bg-[#f7f5f6]"><MoreHorizontal size={18}/></button></div>
-                <div className="mb-4 flex items-end gap-2"><span className="text-[26px] font-bold tracking-tight">{money(totalRevenue)}</span><span className="mb-1 rounded-md bg-[#edf6f0] px-1.5 py-1 text-[10px] font-semibold text-[#37744c]">+12.8%</span></div>
+                <div className="mb-4 flex items-end gap-2"><span className="text-[26px] font-bold tracking-tight">{money(totalRevenue)}</span></div>
                 <div className="h-[245px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={grouped} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
@@ -238,6 +236,6 @@ export default function SheetPilotDemo() {
 }
 
 function Metric({ label, value, change, positive, detail, icon }) {
-  const icons = { revenue: "↗", orders: "▤", average: "◎", products: "◈" };
+  const icons = { revenue: "$", orders: "#", average: "÷", products: "◇" };
   return <div className="rounded-2xl border border-[#ece8ea] bg-white p-5"><div className="mb-4 flex items-center justify-between"><span className="text-xs font-medium text-[#8d858a]">{label}</span><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f7eef1] text-sm font-bold text-[#762b45]">{icons[icon]}</span></div><div className="flex flex-wrap items-end gap-2"><span className="text-[25px] font-bold tracking-tight text-[#282226]">{value}</span><span className={"mb-1 inline-flex items-center gap-0.5 rounded-md px-1.5 py-1 text-[10px] font-semibold " + (positive ? "bg-[#edf6f0] text-[#37744c]" : "bg-[#f4f1f2] text-[#8a8186]")}>{positive ? <ArrowUpRight size={12}/> : null}{change}</span></div><div className="mt-1.5 text-[10px] text-[#aaa2a7]">{detail}</div></div>;
 }
