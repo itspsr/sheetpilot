@@ -550,4 +550,16 @@ li {
     print-color-adjust: exact;
   }
 }
-[hidden]{display:none!important}
+[hidden] {
+  display: none !important;
+}
+.support {
+  text-align: center;
+}
+.support a {
+  font: 600 14px monospace;
+  user-select: all;
+}
+.support img {
+  max-width: 100%;
+}

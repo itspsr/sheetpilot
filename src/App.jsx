@@ -156,6 +156,7 @@ function save(rows, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 export default function App() {
+  const [copyStatus, setCopyStatus] = useState("Copy address");
   const [book, set] = useState({
     name: "Sample sales",
     sheets: [sample],
@@ -433,14 +434,34 @@ export default function App() {
         </p>
         <button onClick={() => guide.current.close()}>Close</button>
       </dialog>
-      <dialog ref={support}>
+      <dialog
+        ref={support}
+        className="support"
+        onClose={() => setCopyStatus("Copy address")}
+      >
         <h2>Support SheetPilot</h2>
-        <p>Optional Bitcoin donation to Pratik Kumar</p>
-        <img width="180" alt="Bitcoin donation QR" src="./bitcoin.svg" />
+        <p>Bitcoin · Mainnet</p>
+        <img width="235" alt="Bitcoin donation QR" src="./bitcoin.png" />
         <p>
           <a href={"bitcoin:" + btc}>{btc}</a>
         </p>
-        <button onClick={() => support.current.close()}>Close</button>
+        <div className="actions" style={{ justifyContent: "center" }}>
+          <button
+            className="primary"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(btc);
+                setCopyStatus("Address copied");
+              } catch {
+                setCopyStatus("Select the address above to copy");
+              }
+            }}
+            aria-live="polite"
+          >
+            {copyStatus}
+          </button>
+          <button onClick={() => support.current.close()}>Close</button>
+        </div>
       </dialog>
     </div>
   );
