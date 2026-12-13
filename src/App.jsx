@@ -121,17 +121,10 @@ const sampleRows = [
 ];
 import { useState, useMemo, useRef } from "react";
 import Papa from "papaparse";
+import Plot from "./Plot";
+import "@fontsource-variable/manrope";
+import { ArrowDown, Github, FolderOpen, LockKeyhole } from "lucide-react";
 import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import {
-  ChartNoAxesCombined,
   Upload,
   Download,
   Heart,
@@ -190,6 +183,7 @@ export default function App() {
   }
   async function upload(file) {
     if (!file || busy) return;
+    document.getElementById("studio").scrollIntoView();
     load(true);
     err("");
     try {
@@ -218,27 +212,102 @@ export default function App() {
       <header>
         <nav>
           <strong>
-            <ChartNoAxesCombined />
+            <img src="./favicon.svg" width="37" alt="" />
             SheetPilot
           </strong>
-          <a href="https://github.com/itspsr/sheetpilot">GitHub</a>
+          <a href="#studio">Dashboard</a>
           <button onClick={() => guide.current.showModal()}>
             <BookOpen />
             Guide
           </button>
-          <button onClick={() => support.current.showModal()}>
+          <a href="https://github.com/itspsr/sheetpilot">
+            <Github />
+            GitHub
+          </a>
+          <button
+            className="donate"
+            onClick={() => support.current.showModal()}
+          >
             <Heart />
             Donate
           </button>
         </nav>
       </header>
-      <main>
+      <div className="sky">
+        <svg
+          className="waves"
+          viewBox="0 0 1440 620"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            {[
+              ["#ffda9c", "#ffa99a"],
+              ["#ff9277", "#f55494"],
+              ["#af75fc", "#7255f4"],
+              ["#5941db", "#4273f7"],
+            ].map(([a, b], i) => (
+              <linearGradient key={i} id={"sky" + i}>
+                <stop stopColor={a} />
+                <stop offset="1" stopColor={b} />
+              </linearGradient>
+            ))}
+          </defs>
+          {[
+            "M0 175 Q110 160 250 298 T650 390 T1060 335 C1210 300 1270 60 1440 130",
+            "M0 255 C180 190 330 460 610 416 S970 377 1100 352 S1340 154 1440 193",
+            "M0 310 C230 270 300 471 610 426 S890 300 1120 380 S1340 255 1440 256",
+            "M0 388 Q200 340 415 484 T920 427 T1440 345",
+          ].map((path, i) => (
+            <path key={i} d={path + " V620 H0 Z"} fill={"url(#sky" + i + ")"} />
+          ))}
+          {Array.from({ length: 18 }, (_, i) => (
+            <path
+              key={i}
+              d="M-30 232 C200 450 330 282 520 460 S1090 569 1470 203"
+              transform={"translate(0 " + i * 9 + ")"}
+              fill="none"
+              stroke="#fff"
+              opacity=".25"
+            />
+          ))}
+        </svg>
+        <div className="hero">
+          <div className="eyebrow">
+            <LockKeyhole /> Private by design <em /> Open source
+          </div>
+          <h1>
+            Your spreadsheet,
+            <br />
+            <i>visualized.</i>
+          </h1>
+          <p>
+            Explore your data with 14 chart styles. <br />
+            Your files stay in your browser.
+          </p>
+          <div className="actions">
+            <button
+              className="primary"
+              disabled={busy}
+              onClick={() => input.current.click()}
+            >
+              <Upload />
+              Open spreadsheet
+            </button>
+            <a href="#studio">
+              Explore dashboard <ArrowDown />
+            </a>
+          </div>
+        </div>
+      </div>
+      <main id="studio">
         <section>
           <div>
             <small>
-              <ShieldCheck /> LOCAL ANALYSIS
+              <FolderOpen />{" "}
+              {book.sheets[0] === sample ? "SAMPLE WORKSPACE" : "WORKSPACE"}
             </small>
-            <h1>Data overview</h1>
+            <h2 className="headline">Data overview</h2>
             <span>
               {book.name} · {fmt(book.model.rows.length)} rows ·{" "}
               {book.model.names.length} columns
@@ -289,6 +358,31 @@ export default function App() {
           </label>
         )}
         <Dashboard model={book.model} key={book.id} />
+        <div className="learn">
+          <h2>Choose the right chart</h2>
+          <div>
+            <p>
+              <b>Trends</b>Try area, line or step for changes over time. Set the
+              trend axis to a date column.
+            </p>
+            <p>
+              <b>Composition</b>Compare shares with donut, pie or treemap. The
+              group panel shows the top six totals.
+            </p>
+            <p>
+              <b>Relationships</b>Choose two numeric fields for scatter. Use
+              histogram to see how often values fall in each range.
+            </p>
+          </div>
+          <a href="https://github.com/itspsr/sheetpilot#installation">
+            Installation guide ↗
+          </a>{" "}
+          ·{" "}
+          <a href="./inventory.csv" download>
+            Sample CSV ↓
+          </a>{" "}
+          · <a href="https://github.com/itspsr/sheetpilot/issues">Feedback ↗</a>
+        </div>
         <footer>
           SheetPilot · Built by Pratik Kumar{" "}
           <a
@@ -316,6 +410,10 @@ export default function App() {
           <li>
             Choose a metric to sum or count rows. Group by a category and set
             the trend axis. Use YYYY-MM-DD for dates.
+          </li>
+          <li>
+            Select a chart style and color on each panel. Expand the chart or
+            download it as PNG.
           </li>
           <li>
             Search any field to update every panel. Inspect column quality and
@@ -526,81 +624,23 @@ function Dashboard({ model }) {
           )}
           {n > 0 && (
             <div className="charts">
-              <article>
-                <h2>
-                  {label} by {names[axis]}
-                </h2>
-                <span>
-                  Ascending labels · last {Math.min(data.trend.length, 100)} of{" "}
-                  {data.trend.length}
-                </span>
-                <ResponsiveContainer width="100%" height={260}>
-                  <AreaChart
-                    data={data.trend.slice(-100)}
-                    margin={{ top: 25, right: 18, left: 0, bottom: 0 }}
-                  >
-                    <defs>
-                      <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
-                        <stop
-                          offset="0%"
-                          stopColor="#13bb92"
-                          stopOpacity=".36"
-                        />
-                        <stop
-                          offset="100%"
-                          stopColor="#13bb92"
-                          stopOpacity=".01"
-                        />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid vertical={false} strokeDasharray="4 4" />
-                    <XAxis
-                      dataKey="label"
-                      minTickGap={25}
-                      tickFormatter={(v) => v.slice(0, 14)}
-                    />
-                    <YAxis
-                      width={54}
-                      tickFormatter={(v) =>
-                        Intl.NumberFormat("en", { notation: "compact" }).format(
-                          v,
-                        )
-                      }
-                    />
-                    <Tooltip formatter={fmt} />
-                    <Area
-                      name={label}
-                      dataKey="value"
-                      type="linear"
-                      stroke="#00856e"
-                      strokeWidth={3}
-                      fill="url(#mint)"
-                      dot={{ r: 3, fill: "#00856e" }}
-                      isAnimationActive={false}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </article>
-              <article>
-                <h2>Top {names[group]}</h2>
-                <span>Ranked by {label} · bar length shows magnitude</span>
-                {data.top.map((d, i) => (
-                  <div className="rank" key={i}>
-                    <div>
-                      {d.label}
-                      <strong>{fmt(d.value)}</strong>
-                    </div>
-                    <div className="track">
-                      <div
-                        style={{
-                          width: (Math.abs(d.value) / data.scale) * 100 + "%",
-                          background: d.value < 0 ? "#dc654c" : undefined,
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </article>
+              <Plot
+                data={data.trend}
+                title={label}
+                dimension={names[axis]}
+                rows={filtered}
+                axis={axis}
+                metric={metric}
+              />
+              <Plot
+                rank
+                data={data.top}
+                title={label}
+                dimension={names[group]}
+                rows={filtered}
+                axis={group}
+                metric={metric}
+              />
             </div>
           )}
           <details>

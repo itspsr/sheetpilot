@@ -12,6 +12,21 @@
 
 Upload a spreadsheet to see totals, trends and missing values. Choose the fields you want to compare. Files are processed in your tab and cleared on refresh. No account or API key is required.
 
+## Chart studio
+
+Choose a chart and color palette independently on each panel. Use **Expand chart** for more space and **Download chart PNG** to save the plot at double resolution.
+
+| Question | Chart styles |
+| --- | --- |
+| How does a total change over time? | Area, line, step |
+| Which groups stand out? | Column, horizontal bar, dots |
+| What share does each group contribute? | Pie, donut, rose, treemap |
+| How do magnitudes compare? | Radar, funnel |
+| Are two numeric columns related? | Scatter |
+| How are individual values distributed? | Histogram |
+
+For a scatter plot in the demo, choose **revenue** as the metric and **orders** as the trend axis. Scatter uses the first 5,000 valid numeric pairs. Histogram uses all valid values of the selected metric. Both use matching records directly.
+
 ## How to use
 
 1. Open [the dashboard](https://itspsr.github.io/sheetpilot/) and select **Upload file** or drop a file on the page. For Excel, select a worksheet.
@@ -48,12 +63,12 @@ Open [localhost:5173/sheetpilot/](http://localhost:5173/sheetpilot/) or the URL 
 | Excel | XLSX with one table per sheet. Use saved values for formulas. Convert legacy XLS to XLSX first. |
 | Size | Up to 10 MB per file and 50,000 data rows, 200 columns or one million data cells per selected sheet, whichever limit comes first. |
 | Numbers | Use decimal points. Currency symbols ₹, $, £ and € are stripped for calculation. Separate currencies before import. Blank and invalid values are excluded from sums and averages. |
-| Charts | The trend shows the last 100 sorted labels. Rankings show the six largest sums. Summary cards use all matches. |
+| Charts | Trend charts show up to 100 sorted labels, or eight for pie, donut, rose, treemap, funnel and radar. Rankings show the six largest sums. Shares refer to displayed groups only. Summary cards use all matches. |
 | Export | Values are trimmed, duplicate headers get suffixes and spreadsheet formula prefixes are escaped. Formatting and workbook formulas are not preserved. |
 
 If an import fails, the previous dashboard stays visible. Check the filename, headers and field counts before retrying. For bug reports, share a small synthetic example without private data.
 
-Built by [Pratik Kumar](https://github.com/itspsr) with React, Recharts, Papa Parse, read-excel-file and Vite. [More projects](https://itspsr.github.io/projects.html#start-here)
+Built by [Pratik Kumar](https://github.com/itspsr) with React, Apache ECharts, Papa Parse, read-excel-file and Vite. [More projects](https://itspsr.github.io/projects.html#start-here)
 
 ## Support SheetPilot
 
